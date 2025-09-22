@@ -1,0 +1,414 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Dharshini Sundar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to right, #fce9e9, #e8f6f3, #fef9e7);
+      color: #2c2c2c;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      gap: 40px;
+      font-weight: bold;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #4b2c2c;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .navbar a:hover {
+      color: #8b0000;
+    }
+
+    /* Hero section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 50px 10%;
+      animation: fadeIn 2s ease-in-out;
+      flex-wrap: wrap;
+    }
+    .hero-text {
+      max-width: 50%;
+    }
+    .hero-text h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+      color: #4b2c2c;
+    }
+    .hero-text p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .hero img {
+      width: 300px;
+      border-radius: 50%;
+      animation: float 3s ease-in-out infinite;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+    }
+
+    /* Social Icons */
+    .social-icons {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+    }
+    .social-icons a {
+      font-size: 22px;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      transition: 0.3s ease;
+    }
+    .social-icons a.linkedin { background: #0077b5; }
+    .social-icons a.email { background: #d44638; }
+    .social-icons a.github { background: #000; }
+    .social-icons a:hover {
+      transform: scale(1.15);
+      opacity: 0.9;
+    }
+
+    /* Section common */
+    section {
+      padding: 60px 10%;
+      text-align: center;
+    }
+    section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #4b2c2c;
+      text-decoration: underline;
+    }
+
+    /* About cards */
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      width: 280px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      color: #8b0000;
+    }
+
+    /* Experience */
+    .experience {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .experience h3 {
+      color: #8b0000;
+    }
+
+    /* Skills Section */
+    .skills {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-width: 700px;
+      margin: auto;
+    }
+    .skill {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .skill:hover {
+      transform: scale(1.03);
+    }
+    .skill-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .skill-header span {
+      font-weight: bold;
+      font-size: 18px;
+      color: #4b2c2c;
+    }
+    .skill-header i {
+      font-size: 24px;
+      color: #8b0000;
+    }
+    .progress {
+      width: 100%;
+      background: #f0f0f0;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 22px;
+    }
+    .progress-bar {
+      height: 22px;
+      border-radius: 10px;
+      text-align: right;
+      padding-right: 5px;
+      color: white;
+      line-height: 22px;
+      font-size: 13px;
+      width: 0;
+      transition: width 2s ease-in-out;
+    }
+    .python { background: linear-gradient(90deg,#306998,#4f7ecb); }
+    .django { background: linear-gradient(90deg,#092e20,#1c4732); }
+    .mysql  { background: linear-gradient(90deg,#00758f,#0ba5c9); }
+    .html   { background: linear-gradient(90deg,#e44d26,#f16529); }
+    .css    { background: linear-gradient(90deg,#264de4,#547bdb); }
+
+    /* Contact form */
+    form {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #8b0000;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #a52a2a;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/2c7fc28a2f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Hi, I'm Dharshini Sundar</h1>
+      <p>A passionate Python & Django Developer focused on building secure, user-friendly web applications ðŸš€</p>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/dharshini-sundar-841714285/" target="_blank" class="linkedin">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:dharshinis460@gmail.com" target="_blank" class="email">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="https://github.com/Dharshini-Sundar" target="_blank" class="github">
+          <i class="fab fa-github"></i>
+        </a>
+      </div>
+    </div>
+    <img src="{% static 'profile_pic.jpeg' %}" alt="Profile picture of Dharshini Sundar">
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="reveal">
+    <h2>About Me</h2>
+    <p>I have completed MCA at KASC. I love coding with Python, Django, SQL, and building interactive projects.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>ðŸ’» What I Do</h3>
+        <p>Develop scalable, responsive web applications using Django & Python.</p>
+      </div>
+      <div class="card">
+        <h3>ðŸ’¡ What I Believe</h3>
+        <p>Simplicity wins, learning never stops, and clean code is kind code.</p>
+      </div>
+      <div class="card">
+        <h3>â¤ï¸ Beyond the Code</h3>
+        <p>Dancing, exploring new tools, and sharing knowledge.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="reveal">
+    <h2>Professional Experience</h2>
+    <div class="experience">
+      <h3>Full Stack Python Developer</h3>
+      <p><strong>Company:</strong> Accent Techno Soft</p>
+      <p><strong>Duration:</strong> 6 Months</p>
+      <p><strong>Role:</strong> Worked on Full Stack Python (Django + Frontend), developed web applications.</p>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="reveal">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="skill">
+        <div class="skill-header">
+          <span>ðŸ Python</span>
+          <i class="fab fa-python"></i>
+        </div>
+        <div class="progress"><div class="progress-bar python" data-width="90%">90%</div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-header">
+          <span>ðŸŒ Django</span>
+          <i class="fas fa-code"></i>
+        </div>
+        <div class="progress"><div class="progress-bar django" data-width="85%">85%</div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-header">
+          <span>ðŸ›¢ MySQL</span>
+          <i class="fas fa-database"></i>
+        </div>
+        <div class="progress"><div class="progress-bar mysql" data-width="80%">80%</div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-header">
+          <span>ðŸ“„ HTML</span>
+          <i class="fab fa-html5"></i>
+        </div>
+        <div class="progress"><div class="progress-bar html" data-width="88%">88%</div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-header">
+          <span>ðŸŽ¨ CSS</span>
+          <i class="fab fa-css3-alt"></i>
+        </div>
+        <div class="progress"><div class="progress-bar css" data-width="82%">82%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>âœ… Task Management System</h3>
+        <p>A Django-based system where users can create, assign, and track tasks. Admin can monitor progress, deadlines, and send reminders.</p>
+      </div>
+      <div class="card">
+        <h3>âœ… Complaint Management System</h3>
+        <p>Developed using Django & SQLite. Allows users to raise complaints, track status, while admins manage and resolve issues efficiently.</p>
+      </div>
+      <div class="card">
+        <h3>âœ… Personal Portfolio</h3>
+        <p>This responsive portfolio showcases my skills, projects, and experience. Built with HTML, CSS, Django templates, and smooth animations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="reveal">
+    <h2>Contact Me</h2>
+    <form method="POST" action="{% url 'contact' %}">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Your Name" required><br>
+      <input type="email" name="email" placeholder="Your Email" required><br>
+      <textarea name="message" placeholder="Your Message" required></textarea><br>
+      <button type="submit">Send</button>
+    </form>
+
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    window.addEventListener("scroll", function() {
+      const reveals = document.querySelectorAll(".reveal");
+      reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 100) {
+          el.classList.add("active");
+          // Animate skill bars only when in view
+          if (el.id === "skills") {
+            document.querySelectorAll(".progress-bar").forEach(bar => {
+              const width = bar.getAttribute("data-width");
+              bar.style.width = width;
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
